@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fileshare · Selectel</title>
+  <link rel="stylesheet" href="/web/style.css">
+  <script src="/web/app.js" defer></script>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <a href="/" class="logo">fileshare.</a>
+      <div><span id="who"></span> <button id="logout" class="link" hidden>Выйти</button></div>
+    </header>
+    <main>
+      <h1>Файлы по короткой ссылке</h1>
+      <p class="sub">Go · PostgreSQL · S3 · Selectel</p>
+      <p id="message" class="message" hidden></p>
+
+      <section id="auth">
+        <h2 id="authTitle">Вход</h2>
+        <form id="authForm">
+          <label>Логин<input name="username" minlength="3" maxlength="24" required></label>
+          <label>Пароль<input name="password" type="password" minlength="8" required></label>
+          <label id="inviteField" hidden>Код приглашения<input name="invite"></label>
+          <button id="authButton">Войти</button>
+        </form>
+        <button id="changeMode" class="link">Создать аккаунт</button>
+      </section>
+
+      <section id="upload" hidden>
+        <h2>Загрузить файл</h2>
+        <form id="uploadForm">
+          <label>Файл (до 10 МиБ)<input name="file" type="file" required></label>
+          <label>Доступ
+            <select name="visibility" id="visibility">
+              <option value="public">Всем по ссылке</option>
+              <option value="restricted">Выбранным пользователям</option>
+            </select>
+          </label>
+          <label id="recipientsField" hidden>Логины получателей через запятую
+            <input name="recipients" placeholder="bob, alice">
+          </label>
+          <button>Загрузить</button>
+        </form>
+        <div id="result" hidden></div>
+      </section>
+
+      <section id="recent">
+        <h2>Последние публичные загрузки</h2>
+        <div id="list" class="list"></div>
+      </section>
+
+      <section id="share" hidden>
+        <h2>Скачать файл</h2>
+        <div id="file"></div>
+        <p><a href="/">← На главную</a></p>
+      </section>
+    </main>
+    <footer>Учебный проект по облачным технологиям</footer>
+  </div>
+</body>
+</html>

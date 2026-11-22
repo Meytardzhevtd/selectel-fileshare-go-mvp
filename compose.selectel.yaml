@@ -1,0 +1,10 @@
+# Run the same app on each Selectel VM, with the same .env.
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./certs:/certs:ro

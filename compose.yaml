@@ -1,0 +1,48 @@
+# Local: docker compose up -d --build
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      DATABASE_URL: postgres://fileshare:localpass@db:5432/fileshare?sslmode=disable
+      S3_ENDPOINT: http://s3:9090
+      S3_BUCKET: fileshare
+      S3_REGION: us-east-1
+      S3_PATH_STYLE: "true"
+      S3_ACCESS_KEY: local
+      S3_SECRET_KEY: local
+      JWT_SECRET: local-development-secret-for-fileshare-12345
+      INVITE_CODE: demo123
+    depends_on:
+      db:
+        condition: service_healthy
+      s3:
+        condition: service_started
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: fileshare
+      POSTGRES_USER: fileshare
+      POSTGRES_PASSWORD: localpass
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fileshare -d fileshare"]
+      interval: 3s
+      retries: 20
+
+  s3:
+    image: adobe/s3mock:5.2.3
+    environment:
+      COM_ADOBE_TESTING_S3MOCK_STORE_INITIAL_BUCKETS: fileshare
+      COM_ADOBE_TESTING_S3MOCK_STORE_RETAIN_FILES_ON_EXIT: "true"
+      COM_ADOBE_TESTING_S3MOCK_STORE_ROOT: /s3mockroot
+    volumes:
+      - s3_data:/s3mockroot
+
+volumes:
+  postgres_data:
+  s3_data:
